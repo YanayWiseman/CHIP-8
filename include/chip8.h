@@ -28,6 +28,6 @@ typedef struct Chip8
     uint16_t stack[STACK_ENTRIES]; 
 } Chip8;
 
-void initChip8(void);
+void initChip8(Chip8* emu);
 
 #endif
