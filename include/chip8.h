@@ -6,7 +6,7 @@
 
 // UI related
 #define HEIGHT 32
-#define WIDTH HEIGHT * 2
+#define WIDTH (HEIGHT * 2)
 #define SCALE 16
 #define DELAY 16
 
@@ -17,6 +17,7 @@
 #define START_ADDRESS 0x200
 #define FONTSET_SIZE 80
 #define FONTSET_START_ADDRESS 0x50
+#define KEYS 16
 
 typedef struct Chip8  
 {
@@ -29,12 +30,14 @@ typedef struct Chip8
     // Special purpose registers
     uint16_t pc;
     uint16_t I;   // Index register
+    uint8_t sp;  // Stack Pointer
 
     // Timers
     uint8_t delayTimer;
     uint8_t soundTimer;
 
     uint16_t stack[STACK_ENTRIES]; 
+    uint8_t keypad[KEYS];
 } Chip8;
 
 void initChip8(Chip8* emu);
