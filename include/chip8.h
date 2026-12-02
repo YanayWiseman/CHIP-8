@@ -9,12 +9,12 @@
 #define STACK_ENTRIES 16
 #define DELAY 16
 #define SCALE 16
-#define KB 4096
+#define FOUR_KB 4096
 
 typedef struct Chip8  
 {
     uint8_t display[HEIGHT * WIDTH];
-    uint8_t memory[KB];
+    uint8_t memory[FOUR_KB];
 
     // General purpose registers
     uint8_t registers[REG_COUNT];

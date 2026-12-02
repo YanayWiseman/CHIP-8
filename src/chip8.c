@@ -39,7 +39,7 @@ void initChip8(Chip8* emu)
     emu->pc = 0x200;
     emu->I = 0;
 
-    for(int i = 0; i < KB; i++)
+    for(int i = 0; i < FOUR_KB; i++)
     {
         if(i < STACK_ENTRIES)
         {
