@@ -7,6 +7,7 @@
 #define WIDTH HEIGHT * 2
 #define REG_COUNT 16
 #define STACK_ENTRIES 16
+#define DELAY 16
 #define KB 4096
 
 typedef struct Chip8  
