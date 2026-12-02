@@ -21,13 +21,14 @@ int main(void)
     }
 
     SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
-
     SDL_Texture* texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_STREAMING, WIDTH, HEIGHT);
+
     Chip8 chip8;
     initChip8(&chip8);
     uint32_t sdlPixels[HEIGHT * WIDTH];
     SDL_Event e;
     int quit = 0;
+
     while(!quit)
     {
         while(SDL_PollEvent(&e) != 0)
@@ -44,6 +45,7 @@ int main(void)
             sdlPixels[i] = chip8.display[i] ? 0xFFFFFFFF : 0x000000FF;
         }
 
+        // Update UI
         SDL_UpdateTexture(texture, NULL, sdlPixels, WIDTH * sizeof(uint32_t));
         SDL_RenderClear(renderer);
         SDL_RenderCopy(renderer, texture, NULL, NULL);
@@ -51,7 +53,7 @@ int main(void)
 
         SDL_Delay(DELAY);
     }
-    
+
     SDL_DestroyTexture(texture);
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);

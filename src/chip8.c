@@ -11,7 +11,7 @@ void initChip8(Chip8* emu)
     emu->delayTimer = 0;
     emu->soundTimer = 0;
     
-    emu->pc = 0;
+    emu->pc = 0x200;
     emu->I = 0;
 
     for(int i = 0; i < KB; i++)
