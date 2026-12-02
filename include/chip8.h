@@ -2,14 +2,21 @@
 #define CHIP8
 
 #include <stdint.h>
+#include <string.h>
 
+// UI related
 #define HEIGHT 32
 #define WIDTH HEIGHT * 2
+#define SCALE 16
+#define DELAY 16
+
+// Chip8 Field related
 #define REG_COUNT 16
 #define STACK_ENTRIES 16
-#define DELAY 16
-#define SCALE 16
 #define FOUR_KB 4096
+#define START_ADDRESS 0x200
+#define FONTSET_SIZE 80
+#define FONTSET_START_ADDRESS 0x50
 
 typedef struct Chip8  
 {

@@ -4,7 +4,7 @@
 // Each character is 4 pixels wide and 5 pixels high, represented by 5 bytes.
 // We declare it as static const because it's internal to this file (static)
 // and its data should never be changed (const).
-static const unsigned char chip8_font_set[80] =
+static const unsigned char fontSet[FONTSET_SIZE] =
 {
     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
     0x20, 0x60, 0x20, 0x20, 0x70, // 1
@@ -33,23 +33,11 @@ static const unsigned char chip8_font_set[80] =
 
 void initChip8(Chip8* emu)
 {
-    emu->delayTimer = 0;
-    emu->soundTimer = 0;
-    
-    emu->pc = 0x200;
-    emu->I = 0;
+    memset(emu, 0, sizeof(Chip8));    
+    emu->pc = START_ADDRESS;
 
-    for(int i = 0; i < FOUR_KB; i++)
+    for(int i = 0; i < FONTSET_SIZE; i++)  // Community convention to init the font set in 0x50 (80d)
     {
-        if(i < STACK_ENTRIES)
-        {
-            emu->registers[i] = 0;
-            emu->stack[i] = 0;
-        }
-        if(i < HEIGHT * WIDTH)
-        {
-            emu->display[i] = 0;
-        }
-        emu->memory[i] = 0;
+        emu->memory[FONTSET_START_ADDRESS + i] = fontSet[i];
     }
 }
