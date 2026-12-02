@@ -26,25 +26,6 @@ int main(void)
     Chip8 chip8;
     initChip8(&chip8);
     uint32_t sdlPixels[HEIGHT * WIDTH];
-
-    // Inside your main while(!quit) loop:
-    for (int i = 0; i < HEIGHT * WIDTH; i++)
-    {
-        if (chip8.display[i] == 1)
-        {
-            sdlPixels[i] = 0xFFFFFFFF; // White (R=255, G=255, B=255, A=255)
-        }
-        else
-        {
-            sdlPixels[i] = 0x000000FF; // Black (R=0, G=0, B=0, A=255)
-        }
-    }
-
-    SDL_UpdateTexture(texture, NULL, sdlPixels, WIDTH * sizeof(uint32_t));
-    SDL_RenderClear(renderer);
-    SDL_RenderCopy(renderer, texture, NULL, NULL);
-    SDL_RenderPresent(renderer);
-
     SDL_Event e;
     int quit = 0;
     while(!quit)
@@ -56,8 +37,25 @@ int main(void)
                 quit = 1;
             }
         }
+
+        // Set color of the pixel
+        for (int i = 0; i < HEIGHT * WIDTH; i++) 
+        {
+            sdlPixels[i] = chip8.display[i] ? 0xFFFFFFFF : 0x000000FF;
+        }
+
+        SDL_UpdateTexture(texture, NULL, sdlPixels, WIDTH * sizeof(uint32_t));
+        SDL_RenderClear(renderer);
+        SDL_RenderCopy(renderer, texture, NULL, NULL);
+        SDL_RenderPresent(renderer);
+
         SDL_Delay(DELAY);
     }
+    
+    SDL_DestroyTexture(texture);
+    SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
+    SDL_Quit();
 
     return 0;
 }
