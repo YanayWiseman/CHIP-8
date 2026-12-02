@@ -1,12 +1,33 @@
 #ifndef CHIP8
 #define CHIP8
 
+#include <stdint.h>
+
 #define HEIGHT 32
 #define WIDTH HEIGHT * 2
+#define REG_COUNT 16
+#define STACK_ENTRIES 16
+#define KB 4096
 
 typedef struct Chip8  
 {
-        
+    uint8_t display[HEIGHT * WIDTH];
+    uint8_t memory[KB];
+
+    // General purpose registers
+    uint8_t registers[REG_COUNT];
+
+    // Special purpose registers
+    uint16_t pc;
+    uint16_t I;   // Index register
+
+    // Timers
+    uint8_t delayTimer;
+    uint8_t soundTimer;
+
+    uint16_t stack[STACK_ENTRIES]; 
 } Chip8;
+
+void initChip8(void);
 
 #endif
